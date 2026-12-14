@@ -1,11 +1,19 @@
 
-namespace ASP26121401
-{
+using ASP26121401.Data;
+using Microsoft.EntityFrameworkCore;
+
+namespace ASP26121401.Controllers;
+
     public class Program
     {
         public static void Main(string[] args)
         {
+            
+
             var builder = WebApplication.CreateBuilder(args);
+
+            var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+            builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connectionString));
 
             // Add services to the container.
 
@@ -31,4 +39,4 @@ namespace ASP26121401
             app.Run();
         }
     }
-}
+
